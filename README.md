@@ -1,4 +1,4 @@
-# Netflix Content Trends
+# Netflix Movie Recommender
 
 A simple analysis of Netflix titles and a basic content-based movie recommendation system using TF-IDF and cosine similarity.
 
