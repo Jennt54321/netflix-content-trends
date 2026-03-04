@@ -11,7 +11,7 @@ A simple analysis of Netflix titles and a basic content-based movie recommendati
 ## Project structure
 
 ```
-netflix-content-trends/
+netflix-movie-recommender/
 ├── dataset/
 │   └── netflix_titles.csv
 ├── notebooks/
@@ -33,7 +33,7 @@ The data is from Kaggle: [Netflix Movies and TV Shows](https://www.kaggle.com/da
 
 1. Clone the repo and go to its root:
    ```bash
-   cd netflix-content-trends
+   cd netflix-movie-recommender
    ```
 
 2. Create a virtual environment and install dependencies:
