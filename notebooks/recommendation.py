@@ -1,3 +1,9 @@
+import sys
+from pathlib import Path
+
+# Ensure repo root is on path when run as script (e.g. python notebooks/recommendation.py)
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 from nltk.tokenize import PunktSentenceTokenizer
 from rake_nltk import Rake
 from src import data_cleaning as dc
@@ -5,8 +11,9 @@ import pandas as pd
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
+_REPO_ROOT = Path(__file__).resolve().parent.parent
 english_tokenizer = PunktSentenceTokenizer()
-df = pd.read_csv('dataset/netflix_titles.csv')
+df = pd.read_csv(_REPO_ROOT / "dataset" / "netflix_titles.csv")
 df = dc.dealing_with_null(df) #處理 null 以及重複的值（除了 title, description, show_id 只要有 null 就全部刪除）其餘都以空值取代
 df = dc.convert_date_added_to_datetime(df)
 df = dc.convert_cast_and_director(df)
@@ -64,7 +71,7 @@ if __name__ == '__main__':
     top_n = input("請輸入想要推薦的前幾個項目數量：")
     try:
         top_n = int(top_n)
-        recommendations = movie_recommendation_system(title, df, top_n)
+        recommendations = movie_recommendation_system(title, movie_df, top_n)
         print("推薦結果如下：")
         print(recommendations)
     except ValueError:

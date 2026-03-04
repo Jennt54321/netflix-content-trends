@@ -1,8 +1,15 @@
+import sys
+from pathlib import Path
+
+# Ensure repo root is on path when run as script (e.g. python notebooks/EDA.py)
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 from src import data_cleaning as dc
 import pandas as pd
 import matplotlib.pyplot as plt
 
-df = pd.read_csv('dataset/netflix_titles.csv')
+_REPO_ROOT = Path(__file__).resolve().parent.parent
+df = pd.read_csv(_REPO_ROOT / "dataset" / "netflix_titles.csv")
 df = dc.dealing_with_null(df)
 df = dc.convert_date_added_to_datetime(df)
 
